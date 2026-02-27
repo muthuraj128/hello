@@ -467,14 +467,15 @@ xlabel('(b) Normalized freq. -->');
 ylabel('Phase in radians-->');
 </code></pre>
                 </div>
-                <div class="code-block-container">
+            
+                               <div class="code-block-container">
                     <div class="code-header">
                         <span class="code-title">4 b</span>
                         <button class="copy-btn" data-target="code4">
                             <i class="fas fa-copy"></i> Copy
                         </button>
                     </div>
-                    <pre class="code-block"><code>clc;
+                    <pre class="code-block" ><code>clc;
 clear all;
 close all;
 disp('enter the IIR filter design specifications');
@@ -490,9 +491,138 @@ disp('Calculating the order and cutoff frequency of the Butterworth filter...');
 [n,wn]=cheb1ord(w1,w2,rp,rs,'s');
 disp(['Order of the filter (N): ',num2str(n)]);
 disp(['Cutoff frequency (Wn): ',num2str(wn),' rad/s']);
-
+c=input('enter choice of filter 1. LPF 2. HPF \n ');
+if(c==1)
+disp('Frequency response of IIR LPF is:');
+[b,a]=cheby1(n,rp,wn,'low','s');
+end
+if(c==2)
+disp('Frequency response of IIR HPF is:');
+[b,a]=cheby1(n,rp,wn,'high','s');
+end
+w=0:.01:pi;
+[h,om]=freqs(b,a,w);
+m=20*log10(abs(h));
+an=angle(h);
+figure,subplot(2,1,1);plot(om/pi,m);
+title('magnitude response of IIR filter is:');
+xlabel('(a) Normalized freq. -->');
+ylabel('Gain in dB-->');
+subplot(2,1,2);plot(om/pi,an);
+title('phase response of IIR filter is:');
+xlabel('(b) Normalized freq. -->');
+ylabel('Phase in radians-->');
 </code></pre>
                 </div>
+                <div class="code-block-container">
+                    <div class="code-header">
+                        <span class="code-title">5 a</span>
+                        <button class="copy-btn" data-target="code4">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="code-block" ><code>clc;
+clear all;
+close all;
+% Display filter design specifications prompt
+disp('Enter the IIR filter design specifications');
+% Input filter parameters
+rp = input('Enter the passband ripple (in dB): '); % Passband ripple
+rs = input('Enter the stopband ripple (in dB): '); % Stopband ripple
+wp = input('Enter the passband frequency (Hz): '); % Passband frequency
+ws = input('Enter the stopband frequency (Hz): '); % Stopband frequency
+fs = input('Enter the sampling frequency (Hz): '); % Sampling frequency
+% Normalize the frequencies
+w1 = 2 * wp / fs; % Normalized passband frequency 1
+w2 = 2 * ws / fs; % Normalized stopband frequency
+% Calculate the filter order and cutoff frequency for analog filter design
+[n, wn] = cheb1ord(w1, w2, rp, rs, 's'); % 's' stands for analog design
+% Display the filter order
+disp(['Filter Order: ', num2str(n)]);
+% Input choice for the type of filter
+c = input('Enter choice of filter: 1. BPF 2. BSF\n');
+if c == 1
+disp('Frequency response of IIR Band-Pass Filter (BPF):');
+% Low-pass to Band-pass transformation
+% First design a low-pass filter
+[b_lp, a_lp] = cheby1(n, rp, wn, 'low', 's');
+% Frequency transformation to band-pass
+W0 = sqrt(w1 * w2); % Center frequency of the bandpass filter
+Bw = w2 - w1; % Bandwidth of the bandpass filter
+% Transformation: s -> s^2 + W0^2 / s + Bw
+[b, a] = lp2bp(b_lp, a_lp, W0, Bw); % Analog Band-Pass Filter
+end
+if c == 2
+disp('Frequency response of IIR Band-Stop Filter (BSF):');
+wn = [w1 w2]; % Specify the range of stopband frequencies for BSF
+[b, a] = cheby1(n, rp, wn, 'stop', 's'); % Analog Band-Stop Filter
+end
+% Frequency response computation for the analog filter
+w = 0:0.01:pi; % Frequency range for plotting
+[h, om] = freqs(b, a, w); % Frequency response in the analog domain
+m = 20 * log10(abs(h)); % Magnitude in dB
+an = angle(h); % Phase in radians
+% Plot magnitude and phase response of the analog filter
+figure;
+subplot(2, 1, 1);
+plot(om/pi, m); % Normalized frequency
+title('Magnitude Response of IIR Filter');
+xlabel('(a) Normalized Frequency (\times\pi rad/sample)');
+ylabel('Gain (dB)');
+grid on;
+subplot(2, 1, 2);
+plot(om/pi, an); % Normalized frequency
+title('Phase Response of IIR Filter');
+xlabel('(b) Normalized Frequency (\times\pi rad/sample)');
+ylabel('Phase (radians)');
+grid on;
+</code></pre>
+                </div>
+                <div class="code-block-container">
+                    <div class="code-header">
+                        <span class="code-title">5 b</span>
+                        <button class="copy-btn" data-target="code4">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="code-block" ><code>rp=input('enter the passband ripple');
+rs=input('enter the stopband ripple');
+wp=input('enter the passband frequency');
+ws=input('enter the stopband frequency');
+fs=input('enter the sampling frequency');
+w1=2*wp/fs;
+w2=2*ws/fs;
+%filter order
+[n,wn]=cheb1ord(w1,w2,rp,rs);
+% Display filter order
+disp(['Filter Order: ', num2str(n)]);
+% Display filter cut off frequency
+disp(['Filter cut off frequency: ', num2str(wn)]);
+%band pass filter
+%filter coefficient
+wn1=[w1,w2];
+[b,a]=cheby1(n,rp,wn1);
+%frequency response
+[H,w]=freqz(b,a,512);
+subplot(1,2,1);
+plot(w,abs(H));
+xlabel('normalised frequency');
+ylabel('abs(H)');
+title('BPF')
+%band stop filter
+%filter coefficient
+wn2= [w1, w2];
+%frequency response
+[b,a]=cheby1(n,rp,wn2,'stop');
+[H,w]=freqz(b,a,512);
+subplot(1,2,2);
+plot(w,abs(H));
+xlabel('normalised frequency');
+ylabel('abs(H)');
+title('BSF')
+</code></pre>
+                </div>
+
             </div>
         </div>
     </section>
