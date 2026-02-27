@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Portfolio</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#secret" class="secret-link" title="Secret Section"><i class="fas fa-code"></i></a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Hi, I'm  Muthuraj </h1>
+            <p class="hero-subtitle">Full Stack Developer & Designer</p>
+            <p class="hero-description">I create beautiful and functional web experiences</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="image-placeholder">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Hello! I'm a passionate developer with expertise in creating dynamic and responsive web applications. I love turning complex problems into simple, beautiful, and intuitive designs.</p>
+                    <p>When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, or sharing my knowledge with the developer community.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h3>50+</h3>
+                            <p>Projects Completed</p>
+                        </div>
+                        <div class="stat">
+                            <h3>5+</h3>
+                            <p>Years Experience</p>
+                        </div>
+                        <div class="stat">
+                            <h3>100+</h3>
+                            <p>Happy Clients</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fab fa-html5"></i>
+                    <h3>HTML5</h3>
+                    <p>Semantic markup and modern HTML standards</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-css3-alt"></i>
+                    <h3>CSS3</h3>
+                    <p>Responsive design and animations</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-js"></i>
+                    <h3>JavaScript</h3>
+                    <p>ES6+ and modern frameworks</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-react"></i>
+                    <h3>React</h3>
+                    <p>Component-based UI development</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-node"></i>
+                    <h3>Node.js</h3>
+                    <p>Server-side JavaScript</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-database"></i>
+                    <h3>Databases</h3>
+                    <p>SQL and NoSQL databases</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-python"></i>
+                    <h3>Python</h3>
+                    <p>Backend development and scripting</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-git-alt"></i>
+                    <h3>Git</h3>
+                    <p>Version control and collaboration</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>E-Commerce Platform</h3>
+                        <p>A full-stack e-commerce solution with payment integration and inventory management.</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">MongoDB</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Task Management App</h3>
+                        <p>A collaborative task management application with real-time updates and team features.</p>
+                        <div class="project-tags">
+                            <span class="tag">Vue.js</span>
+                            <span class="tag">Firebase</span>
+                            <span class="tag">Tailwind</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-blog"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Personal Blog</h3>
+                        <p>A modern blog platform with markdown support and SEO optimization.</p>
+                        <div class="project-tags">
+                            <span class="tag">Next.js</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">Prisma</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Analytics Dashboard</h3>
+                        <p>Interactive data visualization dashboard with real-time analytics and reporting.</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">D3.js</span>
+                            <span class="tag">Express</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secret Code Section -->
+    <section id="secret" class="secret-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-lock"></i> Secret Code Vault</h2>
+            <p class="secret-description">Your private collection of code snippets</p>
+            
+            <div class="code-blocks">
+                <!-- Code Block 1 -->
+                <div class="code-block-container">
+                    <div class="code-header">
+                        <span class="code-title">1</span>
+                        <button class="copy-btn" data-target="code1">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="code-block" id="code1"><code>clc;
+clear all;
+% UNIT IMPULSE SIGNAL%
+n=input('enter the unit impulse signal length:');
+t=-n:1:n;
+y=[zeros(1,n),ones(1,1),zeros(1,n)];
+subplot(2,3,1);
+stem(t,y);
+xlabel('n-->');
+ylabel('Amplitude-->');
+title('UNIT IMPULSE SIGNAL');
+% UNIT STEP SIGNAL%
+n1=input('enter the unit step signal length:');
+t=-n1:1:n1;
+y=[zeros(1,n1),ones(1,1),ones(1,n1)];
+subplot(2,3,2);
+stem(t,y);
+xlabel('n-->');
+ylabel('Amplitude-->');
+title('UNIT STEP SIGNAL');
+% UNIT RAMP SIGNAL%
+n2=input('enter the unit ramp signal length:');
+t=0:1:n2;
+y=t;
+subplot(2,3,3);
+stem(t,y);
+xlabel('n-->');
+ylabel('Amplitude-->');
+title('UNIT RAMP SIGNAL');
+% EXPONENTIAL WAVE %
+n3=input('enter the Exponential signal length:');
+t=0:1:n3;
+y=exp(0.5*t);
+subplot(2,3,4);
+stem(t,y);
+xlabel('n-->');
+ylabel('Amplitude-->');
+title('EXPONENTIAL SIGNAL');
+% SINE WAVE %
+t=0:0.01:pi;
+f=2;
+x=sin(2*pi*f*t);
+subplot(2,3,5);
+plot(t,x);
+xlabel('n-->');
+ylabel('Amplitude-->');
+title('SINE WAVE');
+% COSINE WAVE %
+t=0:0.01:pi;
+f=2;
+x=cos(2*pi*f*t);
+subplot(2,3,6);
+plot(t,x);
+xlabel('n-->');
+ylabel('Amplitude-->');
+title('COSINE WAVE')
+</code></pre>
+                </div>
+
+                <!-- Code Block 2 -->
+                <div class="code-block-container">
+                    <div class="code-header">
+                        <span class="code-title">2</span>
+                        <button class="copy-btn" data-target="code2">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="code-block" id="code2"><code>clc;
+clear all;
+close all;
+%x=[1 2 3 4 5 6 7 8];
+%N=[8];
+x=input('enter the input x=');
+N=input('enter the order of dft N=');
+k=0:1:N-1;
+disp('Input Sequence x=');
+disp(x);
+XK=fft(x,N);
+disp('XK=');
+disp(XK);
+R=real(XK);
+disp('Real part=');
+disp(R);
+I=imag(XK);
+disp('Imaginary part=');
+disp(I);
+mag=abs(XK);
+disp('Magnitude=');
+disp(mag);
+ang=angle(XK);
+disp('Angle=');
+disp(ang);
+xn=ifft(XK,N);
+disp('IDFT xn=');
+disp(xn);
+figure(1);
+subplot(2,1,1);
+stem(x);
+xlabel('time -->');
+ylabel('Amplitude -->');
+title('Given sequence');
+subplot(2,1,2);
+stem(R,'r*');
+hold on;
+stem(I);
+legend('Real Part','Imaginary Part');
+xlabel('time -->');
+ylabel('Amplitude -->');
+title('Discrete Fourier Transform')
+figure(3);
+subplot(2,2,1);
+stem(k,mag);
+xlabel('time -->');
+ylabel('x(k) --->');
+title('Magnitude response');
+subplot(2,2,2);
+stem(k,ang);
+xlabel('time -->');
+ylabel('ang x(k) --->');
+title('Phase response');
+subplot(2,2,3);
+stem(k,xn);
+xlabel('time -->');
+ylabel('x(n)');
+title('Inverse Discrete Fourier transform');
+%Spectrum analysis
+Fs=[10];
+xdft = XK(1:N/2+1);
+psdx = (1/(Fs*N)) * abs(xdft).^2;
+psdx(2:end-1) = 2*psdx(2:end-1);
+freq = 0:Fs/N:Fs/2;
+subplot(2,2,4);
+plot(freq,psdx);
+grid on;
+xlabel('hz -->');
+ylabel('db');
+title('Spectrum analysis DFT');
+disp('Spectrum analysis DFT=');
+disp(psdx);
+</code></pre>
+                </div>
+
+                <!-- Code Block 3 -->
+                <div class="code-block-container">
+                    <div class="code-header">
+                        <span class="code-title">3</span>
+                        <button class="copy-btn" data-target="code3">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="code-block" id="code3"><code>clc;
+clearall;
+x=input('Enter the sequence :');
+n=length(x);
+y=fft(x,n);
+invy=ifft(y)
+disp('output sequence is:');
+disp(y);
+m=abs(y);
+disp('magnitude function is:');
+disp(m);
+p=angle(y);
+disp('Phase function is:');
+disp(p);
+disp(„Inverse FFT is:‟);
+disp(invy);
+%Plot of Input sequence
+subplot(2,2,1);
+t1=0:n-1;
+stem(t1,x);
+xlabel('n-->');
+ylabel('amplitude -->');
+title('Output sequence');
+%Plot of Output sequence
+subplot(2,2,2);
+t2=0:n-1;
+stem(t2,y);
+xlabel('n-->');
+ylabel('amplitude -->');
+title('Input sequence');
+%Plot of Magnitude Response
+subplot(2,2,3);
+t3=0:n-1;
+stem(t3,m);
+xlabel('n-->');
+ylabel('amplitude -->');
+title('magnitude plot');
+%Plot of Phase response
+subplot(2,2,4);
+t4=0:n-1;
+stem(t4,p);
+xlabel('n-->');
+ylabel('phase -->');
+title('phase plot');
+</code></pre>
+                </div>
+
+                <!-- Add More Code Blocks as Needed -->
+                <div class="code-block-container">
+                    <div class="code-header">
+                        <span class="code-title">4 a</span>
+                        <button class="copy-btn" data-target="code4">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="code-block" id="code4"><code>clc;
+clear all;
+close all;
+% Specifications
+wp=0.7*pi; % Passband edge (rad/s)
+ws=0.4*pi; % Stopband edge (rad/s)
+rp=-20*log10(0.8); % Maximum passband ripple (dB)
+rs=-20*log10(0.3); % Minimum stopband attenuation (dB)
+T=1; % Sampling period (sec)
+% Pre-warping the frequencies for bilinear transformation
+Wp=(2/T)*tan(wp/2);
+Ws=(2/T)*tan(ws/2);
+% Calculate the order and cutoff frequency of the Butterworth filter
+disp('Calculating the order and cutoff frequency of the Butterworth filter...');
+[n,wn]=buttord(Wp,Ws,rp,rs,'s');
+disp(['Order of the filter (N): ',num2str(n)]);
+disp(['Cutoff frequency (Wn): ',num2str(wn),' rad/s']);
+% Filter type selection
+c=input('enter choice of filter 1. LPF 2. HPF \n ');
+if(c==1)
+disp('Frequency response of IIR LPF is:');
+[b,a]=butter(n,wn,'low','s');
+end
+if(c==2)
+disp('Frequency response of IIR HPF is:');
+[b,a]=butter(n,wn,'high','s');
+end
+w=0:.01:pi;
+[h,om]=freqs(b,a,w);
+m=20*log10(abs(h));
+an=angle(h);
+figure,subplot(2,1,1);plot(om/pi,m);
+title('magnitude response of IIR filter is:');
+xlabel('(a) Normalized freq. -->');
+ylabel('Gain in dB-->');
+subplot(2,1,2);plot(om/pi,an);
+title('phase response of IIR filter is:');
+xlabel('(b) Normalized freq. -->');
+ylabel('Phase in radians-->');
+</code></pre>
+                </div>
+                <div class="code-block-container">
+                    <div class="code-header">
+                        <span class="code-title">4 b</span>
+                        <button class="copy-btn" data-target="code4">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="code-block"><code>clc;
+clear all;
+close all;
+disp('enter the IIR filter design specifications');
+rp=input('enter the passband ripple');
+rs=input('enter the stopband ripple');
+wp=input('enter the passband freq');
+ws=input('enter the stopband freq');
+fs=input('enter the sampling freq');
+w1=2*wp/fs;
+w2=2*ws/fs;
+% Calculate the order and cutoff frequency of the Butterworth filter
+disp('Calculating the order and cutoff frequency of the Butterworth filter...');
+[n,wn]=cheb1ord(w1,w2,rp,rs,'s');
+disp(['Order of the filter (N): ',num2str(n)]);
+disp(['Cutoff frequency (Wn): ',num2str(wn),' rad/s']);
+
+</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Let's work together!</h3>
+                    <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>your.email@example.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (234) 567-8900</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Your City, Country</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Muthuraj. All rights reserved.</p>
+            <p>Built with ❤️ using HTML, CSS & JavaScript</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
