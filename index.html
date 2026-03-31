@@ -216,205 +216,211 @@
                 <!-- Code Block 1 -->
                 <div class="code-block-container">
                     <div class="code-header">
-                        <span class="code-title">1</span>
+                        <span class="code-title">6</span>
                         <button class="copy-btn" data-target="code1">
                             <i class="fas fa-copy"></i> Copy
                         </button>
                     </div>
-                    <pre class="code-block" id="code1"><code>clc;
+                    <pre class="code-block" id="code1"><code>
+
+% Program to design FIR LPF using Rectangular, Hamming, and Hanning windows
+clc;
 clear all;
-% UNIT IMPULSE SIGNAL%
-n=input('enter the unit impulse signal length:');
-t=-n:1:n;
-y=[zeros(1,n),ones(1,1),zeros(1,n)];
-subplot(2,3,1);
-stem(t,y);
-xlabel('n-->');
-ylabel('Amplitude-->');
-title('UNIT IMPULSE SIGNAL');
-% UNIT STEP SIGNAL%
-n1=input('enter the unit step signal length:');
-t=-n1:1:n1;
-y=[zeros(1,n1),ones(1,1),ones(1,n1)];
-subplot(2,3,2);
-stem(t,y);
-xlabel('n-->');
-ylabel('Amplitude-->');
-title('UNIT STEP SIGNAL');
-% UNIT RAMP SIGNAL%
-n2=input('enter the unit ramp signal length:');
-t=0:1:n2;
-y=t;
-subplot(2,3,3);
-stem(t,y);
-xlabel('n-->');
-ylabel('Amplitude-->');
-title('UNIT RAMP SIGNAL');
-% EXPONENTIAL WAVE %
-n3=input('enter the Exponential signal length:');
-t=0:1:n3;
-y=exp(0.5*t);
-subplot(2,3,4);
-stem(t,y);
-xlabel('n-->');
-ylabel('Amplitude-->');
-title('EXPONENTIAL SIGNAL');
-% SINE WAVE %
-t=0:0.01:pi;
-f=2;
-x=sin(2*pi*f*t);
-subplot(2,3,5);
-plot(t,x);
-xlabel('n-->');
-ylabel('Amplitude-->');
-title('SINE WAVE');
-% COSINE WAVE %
-t=0:0.01:pi;
-f=2;
-x=cos(2*pi*f*t);
-subplot(2,3,6);
-plot(t,x);
-xlabel('n-->');
-ylabel('Amplitude-->');
-title('COSINE WAVE')
+% User Inputs
+wc=input('Enter the cutoff frequency in radians: '); % Cutoff frequency
+N=input('Enter the order of the filter: '); % Filter order
+alpha = (N-1)/2; % Midpoint for symmetric impulse response
+n = 0:1:N-1; % Time index for filter coefficients
+% Infinite Impulse Response hd(n)
+hd = sin(wc * (n - alpha)) ./ (pi * (n - alpha));
+hd(alpha + 1) = wc / pi; % Handle the singularity at n = alpha
+disp('The infinite impulse sequence:');
+disp(hd);
+% Window Sequence Calculation
+disp('Choose your window:');
+disp('1. Rectangular');
+disp('2. Hamming');
+disp('3. Hanning');
+c = input('Enter your choice (1/2/3): ');
+switch c
+case 1
+w = rectwin(N);
+disp('Rectangular Window sequence');
+disp(w);
+case 2
+w = hamming(N)';
+disp('Hamming Window sequence');
+disp(w);
+case 3
+w = hanning(N)';
+disp('Hanning Window sequence');
+disp(w);
+otherwise
+error('Invalid choice! Please select 1, 2, or 3.');
+end
+% Filter Coefficients
+h = hd .* w; % Multiply impulse response by the window
+disp(h);
+% Frequency Response of LPF
+[H, omega] = freqz(h, 1, 1024);
+disp('H');
+magnitude = 20 * log10(abs(H));
+% Plot Frequency Response
+figure;
+subplot(2, 2, 1);
+plot(omega / pi, magnitude);
+title('Low-Pass Filter');
+ylabel('Gain (dB)');
+xlabel('Normalized Frequency (\omega/\pi)');
+grid on;
+% Design and Frequency Response of Other Filters
+% High-Pass Filter
+h_hp = (-1).^(0:N-1).* h; % Multiply by (-1)^n for high-pass transformation
+[H_hp, omega_hp] = freqz(h_hp, 1, 1024);
+magnitude_hp = 20 * log10(abs(H_hp));
+subplot(2, 2, 2);
+plot(omega_hp / pi, magnitude_hp);
+title('High-Pass Filter');
+ylabel('Gain (dB)');
+xlabel('Normalized Frequency (\omega/\pi)');
+grid on;
+% Band-Pass Filter
+fc1 = wc / 2; % Lower cutoff frequency (example)
+fc2 = 3 * wc / 2; % Upper cutoff frequency (example)
+wc_bp = [fc1, fc2] / pi;
+h_bp = fir1(N - 1, wc_bp, 'bandpass', w);
+[H_bp, omega_bp] = freqz(h_bp, 1, 1024);
+magnitude_bp = 20 * log10(abs(H_bp));
+subplot(2, 2, 3);
+plot(omega_bp / pi, magnitude_bp);
+title('Band-Pass Filter');
+ylabel('Gain (dB)');
+xlabel('Normalized Frequency (\omega/\pi)');
+grid on;
+% Band-Stop Filter
+h_bs = fir1(N - 1,wc_bp,'stop', w);
+[H_bs, omega_bs] = freqz(h_bs, 1, 1024);
+magnitude_bs = 20 * log10(abs(H_bs));
+subplot(2, 2, 4);
+plot(omega_bs / pi, magnitude_bs);
+title('Band-Stop Filter');
+ylabel('Gain (dB)');
+xlabel('Normalized Frequency (\omega/\pi)');
+grid on;
+disp('Filter design complete!');
 </code></pre>
                 </div>
 
                 <!-- Code Block 2 -->
                 <div class="code-block-container">
                     <div class="code-header">
-                        <span class="code-title">2</span>
+                        <span class="code-title">7</span>
                         <button class="copy-btn" data-target="code2">
                             <i class="fas fa-copy"></i> Copy
                         </button>
                     </div>
                     <pre class="code-block" id="code2"><code>clc;
-clear all;
-close all;
-%x=[1 2 3 4 5 6 7 8];
-%N=[8];
-x=input('enter the input x=');
-N=input('enter the order of dft N=');
-k=0:1:N-1;
-disp('Input Sequence x=');
-disp(x);
-XK=fft(x,N);
-disp('XK=');
-disp(XK);
-R=real(XK);
-disp('Real part=');
-disp(R);
-I=imag(XK);
-disp('Imaginary part=');
-disp(I);
-mag=abs(XK);
-disp('Magnitude=');
-disp(mag);
-ang=angle(XK);
-disp('Angle=');
-disp(ang);
-xn=ifft(XK,N);
-disp('IDFT xn=');
-disp(xn);
-figure(1);
-subplot(2,1,1);
-stem(x);
-xlabel('time -->');
-ylabel('Amplitude -->');
-title('Given sequence');
-subplot(2,1,2);
-stem(R,'r*');
-hold on;
-stem(I);
-legend('Real Part','Imaginary Part');
-xlabel('time -->');
-ylabel('Amplitude -->');
-title('Discrete Fourier Transform')
-figure(3);
-subplot(2,2,1);
-stem(k,mag);
-xlabel('time -->');
-ylabel('x(k) --->');
-title('Magnitude response');
-subplot(2,2,2);
-stem(k,ang);
-xlabel('time -->');
-ylabel('ang x(k) --->');
-title('Phase response');
-subplot(2,2,3);
-stem(k,xn);
-xlabel('time -->');
-ylabel('x(n)');
-title('Inverse Discrete Fourier transform');
-%Spectrum analysis
-Fs=[10];
-xdft = XK(1:N/2+1);
-psdx = (1/(Fs*N)) * abs(xdft).^2;
-psdx(2:end-1) = 2*psdx(2:end-1);
-freq = 0:Fs/N:Fs/2;
-subplot(2,2,4);
-plot(freq,psdx);
-grid on;
-xlabel('hz -->');
-ylabel('db');
-title('Spectrum analysis DFT');
-disp('Spectrum analysis DFT=');
-disp(psdx);
+% MATLAB program to calculate output roundoff noise power
+% Parameters
+a1 = 0.5;
+a2 = 0.6;
+b = 4; % Number of bits for quantization
+% Variance error signal
+delta=2^(-b); % Step size for quantization
+sigma_e2=delta^2/12; % Variance of quantization noise
+% Define the angular range for integration (unit circle)
+theta = linspace(0, 2*pi, 10000); % 10000 points for better accuracy
+z = exp(1j * theta); % Unit circle in the z-domain
+% Transfer functions
+H1 = 1 ./ (1 - a1 * z.^(-1)); % H1(z)
+H2 = 1 ./ (1 - a2 * z.^(-1)); % H2(z)
+H = H1 .* H2; % Overall transfer function H(z)
+% Pre-computed constants for roundoff noise integration
+% c1: Contribution from the first stage in cascade realization
+integrand_c1 = abs(H).^2 ./ abs(z); % |H(z)|^2 / |z|
+c1 = trapz(theta, integrand_c1) / (2 * pi); % Numerical integration
+% c2: Contribution from the second stage in cascade realization
+integrand_c2 = abs(H2).^2 ./ abs(z); % |H2(z)|^2 / |z|
+c2 = trapz(theta, integrand_c2) / (2 * pi); % Numerical integration
+% Compute constant d for direct form
+integrand_d = abs(H).^2 ./ abs(z); % |H(z)|^2 / |z|
+d = trapz(theta, integrand_d) / (2 * pi); % Numerical integration
+% Cascade realization roundoff noise power
+sigma_ec1_2 = sigma_e2 * c1;
+sigma_ec2_2 = sigma_e2 * c2;
+sigma_ec_total = sigma_ec1_2 + sigma_ec2_2;
+% Direct realization roundoff noise power
+sigma_ed1_2 = sigma_e2 * d / 2; % Contribution of the first term
+sigma_ed2_2 = sigma_e2 * d / 2; % Contribution of the second term
+sigma_ed_total = sigma_ed1_2 + sigma_ed2_2;
+% Display results
+fprintf('Cascade Realization:\n');
+fprintf(' sigma_ec1^2 = %.4e\n', sigma_ec1_2);
+fprintf(' sigma_ec2^2 = %.4e\n', sigma_ec2_2);
+fprintf(' Total Roundoff Noise Power = %.4e\n', sigma_ec_total);
+fprintf('\nDirect Realization:\n');
+fprintf(' sigma_ed1^2 = %.4e\n', sigma_ed1_2);
+fprintf(' sigma_ed2^2 = %.4e\n', sigma_ed2_2);
+fprintf(' Total Roundoff Noise Power = %.4e\n', sigma_ed_total);
 </code></pre>
                 </div>
 
                 <!-- Code Block 3 -->
                 <div class="code-block-container">
                     <div class="code-header">
-                        <span class="code-title">3</span>
+                        <span class="code-title">8</span>
                         <button class="copy-btn" data-target="code3">
                             <i class="fas fa-copy"></i> Copy
                         </button>
                     </div>
-                    <pre class="code-block" id="code3"><code>clc;
-clearall;
-x=input('Enter the sequence :');
-n=length(x);
-y=fft(x,n);
-invy=ifft(y)
-disp('output sequence is:');
-disp(y);
-m=abs(y);
-disp('magnitude function is:');
-disp(m);
-p=angle(y);
-disp('Phase function is:');
-disp(p);
-disp(„Inverse FFT is:‟);
-disp(invy);
-%Plot of Input sequence
-subplot(2,2,1);
-t1=0:n-1;
-stem(t1,x);
-xlabel('n-->');
-ylabel('amplitude -->');
-title('Output sequence');
-%Plot of Output sequence
-subplot(2,2,2);
-t2=0:n-1;
-stem(t2,y);
-xlabel('n-->');
-ylabel('amplitude -->');
-title('Input sequence');
-%Plot of Magnitude Response
-subplot(2,2,3);
-t3=0:n-1;
-stem(t3,m);
-xlabel('n-->');
-ylabel('amplitude -->');
-title('magnitude plot');
-%Plot of Phase response
-subplot(2,2,4);
-t4=0:n-1;
-stem(t4,p);
-xlabel('n-->');
-ylabel('phase -->');
-title('phase plot');
+                    <pre class="code-block" id="code3"><code>
+clc;
+clear;
+close all;
+%% System Parameters
+a = 0.9; % Coefficient of y(n-1)
+N = 100; % Number of iterations
+B = 0; % Number of quantization bits
+quantization_step = 2 / (2^B); % Quantization step size for range [-1,1]
+%% Input Signal Definition
+x = zeros(1, N); % Default x(n) = 0
+x(1) = 0; % Given: x(n) = 0.75 at n = 0
+%% Initialize the Output Signal
+y = zeros(1, N); % Initialize array
+y(1) = 10; % Set initial condition y(-1) = 10
+%% Simulate the System with Quantization
+for n = 2:N
+y(n) = a * y(n-1) + x(n-1); % Apply difference equation
+y(n) = round(y(n) / quantization_step) * quantization_step; % Apply quantization
+end
+%% Analytical Dead Band Calculation (Updated)
+deadband_analytical = (0.5 * 2^(-B)) / (1 - abs(a)); % Calculate using updated formula
+% Display Analytical Result in Command Window
+fprintf('Analytical Dead band range: ± %f\n', deadband_analytical);
+deadband_min = -deadband_analytical; % Lower bound of dead band
+deadband_max = deadband_analytical; % Upper bound of dead band
+%% Plot using Subplots
+figure;
+% Subplot 1: Limit Cycle Oscillations
+subplot(2, 1, 1);
+stem(1:N, y, 'filled');
+xlabel('Sample Index');
+ylabel('Amplitude');
+title('Limit Cycle Oscillations');
+grid on;
+% Subplot 2: Dead Band Range
+subplot(2, 1, 2);
+plot([1, N], [deadband_min deadband_min], '--r', 'LineWidth', 1.5); % Dead Band Min Line
+hold on;
+plot([1, N], [deadband_max deadband_max], '--r', 'LineWidth', 1.5); % Dead Band Max Line
+hold on;
+plot(1:N, y, '-b', 'LineWidth', 1); % Output Signal
+hold off;
+xlabel('Sample Index');
+ylabel('Amplitude');
+title('Dead Band Range with Signal');
+legend('Dead Band Min', 'Dead Band Max', 'Signal');
+grid on;
 </code></pre>
                 </div>
 
